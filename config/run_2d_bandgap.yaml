@@ -1,0 +1,30 @@
+target_property: bandgap
+target_range: [1.0, 2.0]
+system_type: 2D
+elements: [Si, Ge, Sn, Bi, Sb, Te, S, Se]
+prototypes: [1H_MX2, buckled_group_IV, buckled_group_V]
+strain_range: [-0.03, 0.03]
+stacking_types: [AA, AB]
+twist_range: [0, 5]
+passivation: [none, H, F]
+use_llm: true              # <—— enable planner/critic layer
+tier0_potential: mace
+tier1_dft_flags:
+  functional: PBE
+  vdW: optB88
+  soc: true
+tier2_dft_flags:
+  functional: HSE06
+  soc: true
+budgets:
+  tier0: 50
+  tier1: 5
+  tier2: 2
+optimizer:
+  type: casting_mcts
+  exploration_constant: 1.4
+  playouts: 10
+  max_depth: 8
+output:
+  dir: out
+  report: reports/example_report.md
